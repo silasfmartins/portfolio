@@ -4,9 +4,9 @@ allowBuilds:
   sharp: true
 minimumReleaseAgeExclude:
   - framer-motion@14.9.0
-  - lucide-react@1.65.0 || 1.75.0 || 1.78.0 || 1.81.0
+  - lucide-react@1.65.0 || 1.75.0 || 1.78.0 || 1.81.0 || 1.88.0
   - motion-dom@14.9.0
   - ultracite@8.3.0 || 8.3.2
   - "@types/node@26.6.11"
   - "@types/react@19.3.3"
-  - "@hookform/resolvers@7.0.10"
+  - "@hookform/resolvers@7.0.10 || 7.0.12"

@@ -36,7 +36,11 @@ export const COURSES: Course[] = [
     url: "https://cursos.alura.com.br/certificate/218ef55a-306d-47aa-8df5-3c3da0eb405d",
     year: "2026",
   },
-  { provider: "Rocketseat", title: "Minicurso de Java", year: "2026" },
+  { provider: "Rocketseat",
+    title: "Minicurso de Java",
+    url: "https://app.rocketseat.com.br/certificates/d3655f25-0100-4d70-a2b3-bf2562aa337c",
+    year: "2026"
+  },
   {
     provider: "Udemy",
     title: "Testes funcionais de aplicações Android com Appium",
@@ -61,6 +65,13 @@ export const COURSES: Course[] = [
     url: "https://ude.my/UC-e1119574-b69b-4914-8bd0-5bd4af7172a2",
     year: "2026",
   },
-  { provider: "Rocketseat", title: "Curso de Java", year: "2023" },
-  { provider: "Vivo", title: "Yellow Belt" },
+  { provider: "Rocketseat",
+    title: "Curso de Java",
+    url: "https://app.rocketseat.com.br/certificates/61efff8e-ca45-462c-b38b-be6c414707f9",
+    year: "2023"
+  },
+  { provider: "Vivo",
+    title: "Yellow Belt",
+    "year": "2024"
+  },
 ];
