@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
-import { tv, type VariantProps } from "tailwind-variants";
+import type { VariantProps } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 export const separatorVariants = tv({
   base: "bg-border/80 shrink-0",

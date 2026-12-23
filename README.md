@@ -1,13 +1,21 @@
 <h1 align="center">
-  <img alt="Portfólio" height="80" title="Portfolio" src="./src/app/favicon.ico" />
+  <img
+    alt="Portfólio"
+    height="80"
+    title="Portfolio"
+    src="./src/app/favicon.ico"
+  >
 </h1>
 
 <p align="center">
-  <img alt="License" src="https://img.shields.io/github/license/silasfmartins/portfolio">
+  <img
+    alt="License"
+    src="https://img.shields.io/github/license/silasfmartins/portfolio"
+  >
 </p>
 
-
 ## 💻 Projeto
+
 Site que concentra todos os meus projetos, experiências e conhecimentos. O conteúdo vem da Hygraph (CMS) e o site está em português e inglês.
 
 ## 🔃 Requisitos para utilizar
@@ -43,7 +51,7 @@ Site que concentra todos os meus projetos, experiências e conhecimentos. O cont
 
 ## 📲 Executando o projeto
 
-Requisitos: **Node 26** (fixo em `.nvmrc` e em `engines`, e também é a versão usada no Vercel e na CI) e pnpm 11 (fixo em `packageManager` no `package.json`; com o corepack ativo, ele é usado automaticamente).
+Requisitos: **Node 26** (fixo em `.nvmrc` e em `engines`, e também é a versão usada no Vercel e na CI) e pnpm 12.30.1 (fixo em `packageManager` no `package.json`; com o corepack ativo, ele é usado automaticamente).
 
 ```bash
 corepack enable
@@ -54,24 +62,24 @@ pnpm dev
 
 Variáveis de ambiente (`.env.local`):
 
-| Variável | Para que serve |
-| --- | --- |
-| `HYGRAPH_URL` | Endpoint GraphQL da Hygraph |
-| `HYGRAPH_TOKEN` | Token de leitura da Hygraph |
-| `WEBHOOK_URL` | Para onde o formulário de contato envia a mensagem |
+| Variável               | Para que serve                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------- |
+| `HYGRAPH_URL`          | Endpoint GraphQL da Hygraph                                                         |
+| `HYGRAPH_TOKEN`        | Token de leitura da Hygraph                                                         |
+| `WEBHOOK_URL`          | Para onde o formulário de contato envia a mensagem                                  |
 | `NEXT_PUBLIC_SITE_URL` | Opcional: endereço do site usado no SEO (padrão: `https://silasmartins.vercel.app`) |
 
 Sem `HYGRAPH_URL` e `HYGRAPH_TOKEN`, ou se a Hygraph falhar, o site abre com conteúdo de exemplo.
 
-| Comando | O que faz |
-| --- | --- |
-| `pnpm dev` | Servidor de desenvolvimento |
-| `pnpm build` | Build de produção |
-| `pnpm lint` | Verifica lint e formatação (Ultracite) |
-| `pnpm format` | Corrige lint e formatação |
-| `pnpm type-check` | Checagem de tipos |
+| Comando           | O que faz                                          |
+| ----------------- | -------------------------------------------------- |
+| `pnpm dev`        | Servidor de desenvolvimento                        |
+| `pnpm build`      | Build de produção                                  |
+| `pnpm lint`       | Verifica lint e formatação (Ultracite)             |
+| `pnpm format`     | Corrige lint e formatação                          |
+| `pnpm type-check` | Checagem de tipos                                  |
 | `pnpm i18n:check` | Confere se português e inglês têm as mesmas chaves |
-| `pnpm test:e2e` | Testes no navegador e acessibilidade (pausados) |
+| `pnpm test:e2e`   | Testes no navegador e acessibilidade (pausados)    |
 
 Os testes no navegador (Playwright, sempre headless) estão pausados desde 12/11/2026: continuam na pasta `e2e`, mas não rodam nem na máquina nem na CI. Confira as mudanças com lint, tipos, traduções e build. Quando voltarem, rodam só na CI (que instala o próprio Chromium); os de navegação instantânea precisam de um build com `EXPOSE_TESTING_API=1`.
 
@@ -85,15 +93,15 @@ Use sempre o pnpm: o `pnpm-lock.yaml` é o mesmo que o Vercel instala.
 
 ## 🗂️ Estrutura
 
-| Pasta | O que tem |
-| --- | --- |
-| `src/app/[locale]` | Páginas, layout e telas de erro, por idioma |
-| `src/app/api/contact` | Rota do formulário de contato |
-| `src/components` | Seções do site; `src/components/ui` tem os componentes genéricos |
-| `src/lib` | Dados dos projetos, busca, validação e configuração do site |
-| `messages` | Textos em português e inglês |
-| `e2e` | Testes no navegador (Playwright e axe) |
-| `scripts` | Conferência de traduções e geração de ícones e da imagem de compartilhamento |
+| Pasta                 | O que tem                                                                    |
+| --------------------- | ---------------------------------------------------------------------------- |
+| `src/app/[locale]`    | Páginas, layout e telas de erro, por idioma                                  |
+| `src/app/api/contact` | Rota do formulário de contato                                                |
+| `src/components`      | Seções do site; `src/components/ui` tem os componentes genéricos             |
+| `src/lib`             | Dados dos projetos, busca, validação e configuração do site                  |
+| `messages`            | Textos em português e inglês                                                 |
+| `e2e`                 | Testes no navegador (Playwright e axe)                                       |
+| `scripts`             | Conferência de traduções e geração de ícones e da imagem de compartilhamento |
 
 ## ✅ Qualidade
 
@@ -147,4 +155,4 @@ Consulte [Releases](https://github.com/silasfmartins/portfolio/releases) para te
 
 Esse projeto está sob a licença MIT. Veja o arquivo [LICENSE](https://github.com/silasfmartins/portfolio/blob/main/LICENSE) © Silas Martins para mais detalhes.
 
-<br />
+<br>

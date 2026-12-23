@@ -21,7 +21,7 @@
     "@vercel/analytics": "2.0.1",
     "date-fns": "^4.4.0",
     "framer-motion": "15.0.3",
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.95.0",
     "next": "^16.5.3",
     "next-intl": "^4.17.4",
     "nuqs": "^2.10.3",

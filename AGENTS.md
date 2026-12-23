@@ -1,9 +1,11 @@
 # AGENTS.md
 
 ## Mission
+
 Keep this portfolio modern, fast, and easy to maintain while preserving the personal style and content.
 
 ## Project context
+
 - Name: `portfolio`
 - Root: `/Users/silasmartins/Programacao/Pessoal/portfolio`
 - Node: 26 everywhere (`.nvmrc`, `engines`, Vercel, GitHub Actions)
@@ -11,7 +13,7 @@ Keep this portfolio modern, fast, and easy to maintain while preserving the pers
 - Modules: ESM only (`"type": "module"`); no `require`, `module.exports`, `__dirname` or `.cjs` files
 - Styling: Tailwind CSS v4 (CSS-first, `@theme inline`) + custom design tokens in `src/app/[locale]/globals.css`
 - Component styling: `tailwind-variants` + `tailwind-merge`, same rules as Cortix and Marmitix (`src/components/ui/AGENTS.md`)
-- Package manager: pnpm 11 (pinned via `packageManager`)
+- Package manager: pnpm 12.30.1 (pinned via `packageManager`)
 - i18n: `next-intl` with locales `pt-BR` and `en` (Hygraph plan allows only these two; `/es` redirects to `/en`)
 - Theme: custom provider in `src/components/theme-provider.tsx` (no `next-themes` runtime script)
 - Data source: Hygraph GraphQL (`src/utils/fetch-hygraph-query.ts`), cached for 1 day
@@ -19,6 +21,7 @@ Keep this portfolio modern, fast, and easy to maintain while preserving the pers
 - Sister projects with the same UI rules: Cortix (`~/Programacao/Pessoal/barbearia/web`) and Marmitix (`~/Programacao/Pessoal/marmitix/web`)
 
 ## Main structure
+
 - `src/app/[locale]/*`: pages, layout, loading, not-found
 - `src/app/[locale]/projects/projects-content.tsx`: content shared by `/projects` and `/projects/page/[page]`
 - `src/lib/projects-data.ts`: single projects query (pages, quick search, sitemap)
@@ -50,6 +53,7 @@ Keep this portfolio modern, fast, and easy to maintain while preserving the pers
 - `.nvmrc`: Node version used locally and in CI
 
 ## Runbook
+
 - Install: `pnpm install`
 - Dev server: `pnpm dev`
 - Build: `pnpm build`
@@ -60,6 +64,7 @@ Keep this portfolio modern, fast, and easy to maintain while preserving the pers
 - Tests: `pnpm test:e2e` (Playwright + axe, headless, port 4317) is PAUSED since November 12, 2026: the tests stay in `e2e/` but do not run, locally or in CI. Do not run them, install browsers or re-enable them unless the owner asks. When they return: CI only, headless, instant navigation tests need `EXPOSE_TESTING_API=1`.
 
 ## Frontend conventions
+
 1. Reuse `src/components/ui/*` primitives before creating one-off styles; import them from `@/components/ui`.
 2. Colors, radius, fonts and shadows only through tokens in `globals.css` (`:root`/`.dark` + `@theme inline`). No fixed colors, except content over photos.
 3. Variants with `tv` (`xVariants` + `XProps`, `className` inside the call, no `cn`); single-look components with `cn`. State-driven looks are boolean `tv` variants.
@@ -71,6 +76,7 @@ Keep this portfolio modern, fast, and easy to maintain while preserving the pers
 9. Form controls go inside `Field`; validation schemas are shared by client and server.
 
 ## Data and content conventions
+
 - Home, projects and project detail pages are fetched from Hygraph (`locales: pt_BR | en`, see `toHygraphLocale`).
 - Avoid changing GraphQL field names unless types and components are updated together.
 - Keep `revalidate` behavior in server fetches unless there is a clear reason to change caching.
@@ -80,6 +86,7 @@ Keep this portfolio modern, fast, and easy to maintain while preserving the pers
 - LGPD: when the personal data handled by the site changes (field, provider, analytics, cookie), update `/privacy` and its date in both languages. Analytics or marketing cookies need a consent banner first.
 
 ## Known technical notes
+
 - `next-intl` config is explicitly wired in `next.config.mjs` with `createNextIntlPlugin('./src/i18n/request.ts')`.
 - Locale middleware now uses `src/proxy.ts` (Next.js proxy convention).
 - Legacy locale URLs (`/pt_BR`) are redirected to `/pt-BR` in `src/proxy.ts`.
@@ -87,7 +94,7 @@ Keep this portfolio modern, fast, and easy to maintain while preserving the pers
 - Lint and formatting use Biome via Ultracite (`biome.jsonc`, scripts `ultracite check/fix`); Ultracite already sorts classes inside `cn` and `tv`. No Prettier.
 - Rule suppressions only with a written reason (`// biome-ignore lint/group/rule: reason`, or a comment next to the rule in `biome.jsonc`).
 - Tailwind v4 does not read `tailwind.config.*`; the theme lives in `globals.css`. `next/font` uses `--font-manrope`/`--font-jetbrains-mono` (not `--font-sans`/`--font-mono`, which belong to Tailwind).
-- Use pnpm 11 (pinned via `packageManager`); do not install with npm or pnpm 12, or the lockfile drifts from what Vercel runs.
+- Use the pnpm version pinned in `package.json` and verify with `pnpm install --frozen-lockfile`.
 - `cacheComponents` + `partialPrefetching` are both on. Read `params` inside a Suspense child on routes with per-URL params (`[slug]`); keep `use(params)` at the top for `locale`, which is static (`generateStaticParams`) and keeps home/projects fully static. Check `pnpm build` still lists `/pt-BR` and `/en` as `○` after touching pages.
 - Projects list is paginated at `PROJECTS_PER_PAGE` (9, a full 3-column grid): `/projects` is page 1, `/projects/page/[page]` are pages 2..N, all static. Keep pagination in route segments (not `searchParams`) so pages stay prerendered; page links go through `getProjectsPageHref`.
 - Never catch errors inside `unstable_cache`: a cached fallback would be served for a day. Fetch inside `unstable_cache`, handle the fallback in the request-level `cache()` wrapper.
@@ -105,6 +112,7 @@ Keep this portfolio modern, fast, and easy to maintain while preserving the pers
 - Hygraph images require both `media.graphassets.com` and `sa-east-1.graphassets.com` allowed in `next.config.mjs`.
 
 ## Project history (living log)
+
 - **April 1, 2026**: dependency stack upgraded to modern Next.js/React/Tailwind versions (`package.json`, `pnpm-lock.yaml`, `tsconfig.json`).
 - **April 1, 2026**: i18n boot issue fixed by explicitly pointing `next-intl` plugin to `src/i18n/request.ts` (`next.config.mjs`).
 - **April 1, 2026**: frontend modernization started based on patterns from AutoCore Hub web frontend:
@@ -190,6 +198,7 @@ Keep this portfolio modern, fast, and easy to maintain while preserving the pers
 - **November 10, 2026**: privacy policy keeps contact messages up to 12 months after the last reply (both languages); `@hookform/resolvers` 7.0.5.
 
 ## Collaboration checklist for next edits
+
 - Run `pnpm dev` and confirm no runtime errors.
 - If touching i18n routes or locale switch, test `pt-BR` and `en` paths.
 - If touching section layout, verify home + projects + project details pages.

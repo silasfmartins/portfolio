@@ -1,8 +1,10 @@
 # CLAUDE.md
 
 ## Executive context
+
 This repository is a personal portfolio built with Next.js App Router and Hygraph as CMS.
 The product goal is to present:
+
 - Home overview (hero, skills, highlighted projects, experience, education)
 - Projects listing
 - Project detail pages
@@ -13,9 +15,10 @@ The frontend was modernized in **April 2026** (patterns from the `AutoCore Hub` 
 Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
 
 ## Technical baseline
+
 - Node: **26** everywhere (`.nvmrc`, `package.json#engines`, Vercel project setting, GitHub Actions)
 - Runtime: Next.js 16.4 + React 19.3
-- Package manager: pnpm 11 (pinned in `package.json#packageManager`; Vercel runs the same version)
+- Package manager: pnpm 12.30.1 (pinned in `package.json#packageManager`; Vercel runs the same version)
 - Language: TypeScript 7 (strict, `target`/`lib` from the Node 26 preset)
 - Modules: ESM only (`"type": "module"` in `package.json`). Use `import`/`export`; config files and scripts are `.mjs`/`.ts` with `export default`. Never add `require`, `module.exports`, `__dirname` or `.cjs` files; when a tool forces CommonJS, write down why.
 - Styling: Tailwind CSS v4, CSS-first (`@theme inline` in `globals.css`, no `tailwind.config`) + CSS variables for design tokens
@@ -31,6 +34,7 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
 - Rendering: `cacheComponents` + `partialPrefetching`; home and projects pages are static (`○`), project detail is Partial Prerender (`◐`)
 
 ## Important files
+
 - Global layout and providers:
   - `src/app/[locale]/layout.tsx`
   - `src/app/[locale]/Providers.tsx`
@@ -76,6 +80,7 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
   - `scripts/generate-brand-assets.mjs` (icons and `public/og.png` from the logo)
 
 ## Architecture notes
+
 1. **Locale-first routing**
    - All pages are served under `/[locale]`.
    - Locale handling must remain compatible with `next-intl` middleware.
@@ -143,6 +148,7 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
    - All visible text and page metadata go in `messages/pt-BR.json` and `messages/en.json`; dates and durations in `src/lib/date-labels.ts`.
 
 ## Known issue and fix log
+
 - **Issue (April 1, 2026):** `pnpm dev` failed with
   `[next-intl] Could not locate request configuration module`.
 - **Fix applied:** `next.config.mjs` updated to use
@@ -220,7 +226,9 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
 - **Fix applied:** the CI job runs on `ubuntu-24.04`; move it up once Playwright supports Ubuntu 26.
 
 ## Working history snapshot
+
 ### April 1-3, 2026 - modern frontend phase
+
 - Dependency upgrade and lock refresh (`package.json`, `pnpm-lock.yaml`, `tsconfig.json`)
 - Theme/design token foundation expanded (`tailwind.config.mjs`, `src/app/[locale]/globals.css`)
 - Shared UI primitives added (`src/components/ui/*`)
@@ -267,6 +275,7 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
   - Suspense fallback UIs moved to reusable component-level skeletons with explicit loading messaging
 
 ### October 30, 2026 - toolchain and UI pattern alignment
+
 - Deploy fix: pnpm 11 pinned, lockfile regenerated, `package-lock.json` removed, `tsconfig.json` on the Node 26 preset
 - Tailwind v4 theme moved into CSS (`@theme inline`); token utilities restored in production CSS
 - `tailwind-variants` adopted with the Cortix/Marmitix rules; `src/components/ui/CLAUDE.md` added
@@ -274,6 +283,7 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
 - Partial Prefetching enabled; no instant-navigation insights in `next dev`
 
 ### October 31, 2026 - CMS content and projects page
+
 - `CMSIcon` normalizes CMS SVGs (Playwright and Docker were invisible in the light theme)
 - Every Hygraph list field queries `first: 100` (projects page showed 10 of 14)
 - Projects page paginated (static `/projects/page/[page]` routes), later changed from 10 to 9 per page
@@ -281,9 +291,11 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
 - Home knowledge section shows 9 items with "Ver mais"/"Ver menos"
 
 ### November 1, 2026
+
 - Projects page shows 9 per page (was 10) so every page fills the 3-column grid
 
 ### November 5, 2026 - search and quality tools from Cortix/Marmitix
+
 - Projects search with nuqs (`?q=`, `?tech=`), accent-insensitive (`src/lib/search.ts`), `SearchInput` and `Select` added to `ui/`
 - Playwright + axe tests, `pnpm i18n:check` and GitHub Actions CI added
 - Dependencies updated (`tailwind-variants` 4, `@hookform/resolvers` 7); `next-themes` and `autoprefixer` removed
@@ -296,6 +308,7 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
 - Not adopted because the portfolio has no use for them: Leaflet, QR Code, Stripe, push/service worker, Docker `standalone`, auth and admin screens; a third "automatic" theme option was left out (the site already follows the system until a choice is made)
 
 ### November 6, 2026
+
 - Page titles and descriptions translated; `hreflang` generated from the locale list; dates and durations centralized in `src/lib/date-labels.ts`
 - Spanish was added and then removed the same week: Hygraph's plan allows only 2 locales, so `/es` showed English content. `/es` links now redirect to `/en`; the translations remain in git history (commit `3e00323`)
 - Search modal redesigned: Pages and Projects groups, page icons, project thumbnails and technologies, keyboard hints; axe covers the open modal
@@ -303,6 +316,7 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
 - Project images no longer cropped in cards, highlights and the search modal (`object-contain` in 16:9 boxes)
 
 ### November 9, 2026
+
 - All dependencies updated (Dependabot PRs #69-#71 included); Dependabot now groups updates into one weekly PR per ecosystem and also watches GitHub Actions
 - Images optimized (`next/image` with `sizes` everywhere, AVIF/WebP, 30-day cache): projects page 2 from 2.5 MB to about 72 KB
 - Security headers added; contact route rate limited (5 per IP every 10 minutes)
@@ -314,6 +328,7 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
 - Playwright uses port 4317 and never reuses a running server: another local project on port 3100 was answering instead
 
 ### November 11, 2026
+
 - Resume in two styles: modern (sidebar with photo, like the owner's Canva resume) and simple (one-column CV), in both languages, on one page with the featured projects; age computed from the birth date
 - Resume text (headline, summary, grouped skills, experience bullets) in `src/lib/resume/resume-content.ts`; certifications copied from LinkedIn into `src/lib/resume/courses.ts`, with credential links
 - Download menu groups the files by style; the resume page switches the preview between the two
@@ -323,23 +338,29 @@ Production: https://silasmartins.vercel.app (Vercel, deploys from `main`).
 - Vercel Web Analytics (cookieless) with a resume download event; privacy policy updated in both languages (November 11, 2026)
 
 ### November 10, 2026
+
 - Privacy policy sets a retention period for contact messages: up to 12 months after the last reply (both languages, date updated)
 - `@hookform/resolvers` 7.0.5
 
 ### November 12, 2026
+
 - Dependencies updated (Next 16.4.6, next-intl 4.14.10, nuqs 2.10.3, framer-motion 14.12.0, lucide-react 1.71.0)
 - Playwright always headless and only in CI: Dia passed the tests but ignores `--headless` and opens windows, and Safari has no headless mode, so local e2e runs stopped; no Playwright browser on the Mac
 - Playwright tests paused: kept in `e2e/`, removed from CI (`EXPOSE_TESTING_API`, browser install and `test:e2e` steps); docs updated (README, Contributing, AGENTS, `ui/` guides)
 - Project made ESM only: `"type": "module"` in `package.json`, `postcss.config.js` (CommonJS) replaced by `postcss.config.mjs`
 
 ## Pending content fixes (Hygraph, not code)
+
 None. Done: PostgreSQL icon path and single-color Spring Boot icon (October 31, 2026); Countdown English title (November 6, 2026).
 
 ## Pending checks
+
 - The privacy policy follows the LGPD structure used in Marmitix and describes what the site really does, but it had no legal review. Contact messages are kept up to 12 months after the last reply (since November 10, 2026): delete older ones from the Discord channel.
 
 ## Suggested next steps
+
 None pending.
 
 ## Maintenance rule
+
 Whenever a major architectural or UX change is made, append a dated note here and mirror a concise version in `AGENTS.md`.

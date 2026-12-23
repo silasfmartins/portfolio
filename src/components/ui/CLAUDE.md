@@ -6,19 +6,19 @@ Same pattern as Cortix (`barbearia/web/src/components/ui`) and Marmitix (`marmit
 
 ## Current components
 
-| File | Exports | Notes |
-| --- | --- | --- |
-| `button.tsx` | `Button`, `buttonVariants` | variants `default`, `secondary`, `outline`, `ghost`, `link`, `social` (round icon links), `overlay`/`overlayOutline` (over photos); sizes `default`, `sm`, `lg`, `icon`; `fullWidth` |
-| `badge.tsx` | `Badge`, `badgeVariants` | variants `default`, `secondary`, `outline`, `tech` (used by `TechBadge`) |
-| `separator.tsx` | `Separator`, `separatorVariants` | `orientation` |
-| `card.tsx` | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` | `cn` |
-| `input.tsx` | `Input`, `fieldClass` | `fieldClass` is shared with `Textarea` |
-| `textarea.tsx` | `Textarea` | |
-| `search-input.tsx` | `SearchInput` | calls `onSearch(null)` when empty, to clear the URL parameter (nuqs) |
-| `select.tsx` | `Select` | uses `fieldClass` |
-| `field.tsx` | `Field` | `<label>` with the control inside and the error below; every form control goes inside it |
-| `skeleton.tsx` | `Skeleton` | Suspense fallbacks (`src/components/Skeletons`) |
-| `cn.ts` | `cn` | `twMerge` |
+| File               | Exports                                                                           | Notes                                                                                                                                                                                |
+| ------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `button.tsx`       | `Button`, `buttonVariants`                                                        | variants `default`, `secondary`, `outline`, `ghost`, `link`, `social` (round icon links), `overlay`/`overlayOutline` (over photos); sizes `default`, `sm`, `lg`, `icon`; `fullWidth` |
+| `badge.tsx`        | `Badge`, `badgeVariants`                                                          | variants `default`, `secondary`, `outline`, `tech` (used by `TechBadge`)                                                                                                             |
+| `separator.tsx`    | `Separator`, `separatorVariants`                                                  | `orientation`                                                                                                                                                                        |
+| `card.tsx`         | `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter` | `cn`                                                                                                                                                                                 |
+| `input.tsx`        | `Input`, `fieldClass`                                                             | `fieldClass` is shared with `Textarea`                                                                                                                                               |
+| `textarea.tsx`     | `Textarea`                                                                        |                                                                                                                                                                                      |
+| `search-input.tsx` | `SearchInput`                                                                     | calls `onSearch(null)` when empty, to clear the URL parameter (nuqs)                                                                                                                 |
+| `select.tsx`       | `Select`                                                                          | uses `fieldClass`                                                                                                                                                                    |
+| `field.tsx`        | `Field`                                                                           | `<label>` with the control inside and the error below; every form control goes inside it                                                                                             |
+| `skeleton.tsx`     | `Skeleton`                                                                        | Suspense fallbacks (`src/components/Skeletons`)                                                                                                                                      |
+| `cn.ts`            | `cn`                                                                              | `twMerge`                                                                                                                                                                            |
 
 Outside this folder, the same rules are applied in `Header/NavItem` (slots + `active`), `LocalSwitcher` (`active`), `RichText` (slots + `tone`) and `ProjectsPagination` (`buttonVariants` on links).
 
@@ -48,7 +48,8 @@ export const badgeVariants = tv({
   defaultVariants: { variant: "default" },
 });
 
-export type BadgeProps = ComponentProps<"span"> & VariantProps<typeof badgeVariants>;
+export type BadgeProps = ComponentProps<"span"> &
+  VariantProps<typeof badgeVariants>;
 
 export function Badge({ variant, className, ...props }: BadgeProps) {
   return <span {...props} className={badgeVariants({ variant, className })} />;
@@ -72,7 +73,15 @@ With a single look, accept an outside `className` with `cn` (from `./cn`, which 
 
 ```tsx
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div {...props} className={cn("rounded-2xl border border-border/70 bg-card/80", className)} />;
+  return (
+    <div
+      {...props}
+      className={cn(
+        "rounded-2xl border border-border/70 bg-card/80",
+        className
+      )}
+    />
+  );
 }
 ```
 

@@ -1,5 +1,6 @@
 import { routing } from "@/i18n/routing";
-import { RESUME_STYLES, type ResumeStyle } from "./resume-styles";
+import type { ResumeStyle } from "./resume-styles";
+import { RESUME_STYLES } from "./resume-styles";
 
 // Each language is named in itself, so visitors find theirs in either version of the site.
 const LANGUAGE_NAMES: Record<string, string> = {

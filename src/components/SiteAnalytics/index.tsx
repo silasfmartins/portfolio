@@ -1,6 +1,7 @@
 "use client";
 
-import { Analytics, type BeforeSendEvent } from "@vercel/analytics/next";
+import type { BeforeSendEvent } from "@vercel/analytics/next";
+import { Analytics } from "@vercel/analytics/next";
 
 /**
  * Vercel Web Analytics: page views without cookies or a visitor ID. The query string is

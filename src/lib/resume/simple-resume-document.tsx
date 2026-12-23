@@ -6,13 +6,8 @@ import {
   Text,
   View,
 } from "@react-pdf/renderer";
-
-import {
-  courseMeta,
-  periodLabel,
-  type ResumeDocumentProps,
-  technologiesLabel,
-} from "./resume-shared";
+import type { ResumeDocumentProps } from "./resume-shared";
+import { courseMeta, periodLabel, technologiesLabel } from "./resume-shared";
 import { richTextToParagraphs } from "./rich-text";
 
 // Plain CV: one column, black text, no photo or colors, easy for recruiting systems to read.

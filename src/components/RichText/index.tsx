@@ -1,6 +1,7 @@
 import { RichText as CMSRichText } from "@graphcms/rich-text-react-renderer";
 import type { ComponentProps } from "react";
-import { tv, type VariantProps } from "tailwind-variants";
+import type { VariantProps } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 const richTextVariants = tv({
   defaultVariants: { tone: "default" },

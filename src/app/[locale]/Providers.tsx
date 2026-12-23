@@ -8,10 +8,11 @@ import { Toaster } from "@/components/Toaster";
 import { ThemeProvider } from "@/components/theme-provider";
 
 interface ProvidersParams {
+  backToTop: string;
   children: ReactNode;
 }
 
-export function Providers({ children }: ProvidersParams) {
+export function Providers({ backToTop, children }: ProvidersParams) {
   return (
     <NuqsAdapter>
       <MotionConfig reducedMotion="user">
@@ -26,7 +27,7 @@ export function Providers({ children }: ProvidersParams) {
             <div className="bg-primary/15 pointer-events-none absolute top-0 left-1/2 -z-10 h-90 w-90 -translate-x-1/2 rounded-full blur-3xl md:h-130 md:w-130" />
 
             {children}
-            <BackToTop />
+            <BackToTop label={backToTop} />
             <Toaster />
           </div>
         </ThemeProvider>

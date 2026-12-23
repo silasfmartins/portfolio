@@ -1,6 +1,7 @@
 import { renderToBuffer } from "@react-pdf/renderer";
 import { format } from "date-fns";
-import { type NextRequest, NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
@@ -17,7 +18,8 @@ import type {
   ResumeFit,
   ResumePhoto,
 } from "@/lib/resume/resume-shared";
-import { isResumeStyle, type ResumeStyle } from "@/lib/resume/resume-styles";
+import type { ResumeStyle } from "@/lib/resume/resume-styles";
+import { isResumeStyle } from "@/lib/resume/resume-styles";
 import { SimpleResumeDocument } from "@/lib/resume/simple-resume-document";
 import { SITE_URL } from "@/lib/site";
 import { CONTACT_EMAIL } from "@/lib/social";

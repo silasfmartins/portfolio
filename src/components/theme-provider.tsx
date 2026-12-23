@@ -1,8 +1,8 @@
 "use client";
 
+import type { ReactNode } from "react";
 import {
   createContext,
-  type ReactNode,
   useCallback,
   useContext,
   useEffect,
@@ -106,7 +106,8 @@ export function ThemeProvider({
   const normalizedDefaultTheme =
     !enableSystem && defaultTheme === "system" ? "light" : defaultTheme;
 
-  const [theme, setThemeState] = useState<Theme>(normalizedDefaultTheme);
+  const [preference, setThemeState] = useState<Theme | null>(null);
+  const theme = preference ?? normalizedDefaultTheme;
 
   const systemTheme = useSyncExternalStore(
     subscribeToSystemTheme,
@@ -118,26 +119,44 @@ export function ThemeProvider({
     theme === "system" ? (enableSystem ? systemTheme : "light") : theme;
 
   useEffect(() => {
-    const storageTheme = window.localStorage.getItem(storageKey);
-    if (
-      storageTheme &&
-      THEME_STORAGE_VALUES.includes(storageTheme as Theme) &&
-      (enableSystem || storageTheme !== "system")
-    ) {
-      setThemeState(storageTheme as Theme);
-      return;
+    function syncTheme() {
+      try {
+        const saved = window.localStorage.getItem(storageKey) as Theme | null;
+        if (
+          saved &&
+          THEME_STORAGE_VALUES.includes(saved) &&
+          (enableSystem || saved !== "system")
+        ) {
+          setThemeState(saved);
+          return;
+        }
+      } catch {
+        // A preferência ainda pode ser alterada na página atual.
+      }
+      setThemeState(normalizedDefaultTheme);
     }
 
-    setThemeState(normalizedDefaultTheme);
+    function onStorage(event: StorageEvent) {
+      if (event.key === storageKey || event.key === null) {
+        syncTheme();
+      }
+    }
+    syncTheme();
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, [normalizedDefaultTheme, enableSystem, storageKey]);
 
   useEffect(() => {
+    // Preserve the theme selected before first paint until storage has been read.
+    if (preference === null) {
+      return;
+    }
     applyTheme({
       attribute,
       disableTransitionOnChange,
       value: resolvedTheme,
     });
-  }, [attribute, disableTransitionOnChange, resolvedTheme]);
+  }, [attribute, disableTransitionOnChange, resolvedTheme, preference]);
 
   const setTheme = useCallback(
     (nextTheme: Theme) => {
@@ -145,7 +164,11 @@ export function ThemeProvider({
         !enableSystem && nextTheme === "system" ? "light" : nextTheme;
 
       setThemeState(normalizedTheme);
-      window.localStorage.setItem(storageKey, normalizedTheme);
+      try {
+        window.localStorage.setItem(storageKey, normalizedTheme);
+      } catch {
+        // O tema já foi aplicado em memória.
+      }
     },
     [enableSystem, storageKey]
   );

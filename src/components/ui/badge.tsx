@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
-import { tv, type VariantProps } from "tailwind-variants";
+import type { VariantProps } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 export const badgeVariants = tv({
   base: "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium tracking-wide",

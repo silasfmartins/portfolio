@@ -3,15 +3,16 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle } from "lucide-react";
+import type { ReactNode } from "react";
 import {
   createContext,
-  type ReactNode,
   useCallback,
   useContext,
   useMemo,
   useState,
 } from "react";
-import { type FieldErrors, useForm } from "react-hook-form";
+import type { FieldErrors } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import {
   Button,
@@ -22,7 +23,8 @@ import {
   Textarea,
 } from "@/components/ui";
 import { fadeUpAnimation } from "@/lib/animations";
-import { type ContactData, contactSchema } from "@/lib/contact-schema";
+import type { ContactData } from "@/lib/contact-schema";
+import { contactSchema } from "@/lib/contact-schema";
 import { Link } from "@/navigation";
 import { SectionTitle } from "../SectionTitle";
 

@@ -1,4 +1,5 @@
-import { differenceInMonths, differenceInYears, type Locale } from "date-fns";
+import type { Locale } from "date-fns";
+import { differenceInMonths, differenceInYears } from "date-fns";
 import { enUS, ptBR } from "date-fns/locale";
 
 interface DateWords {

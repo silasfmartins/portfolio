@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
-import { tv, type VariantProps } from "tailwind-variants";
+import type { VariantProps } from "tailwind-variants";
+import { tv } from "tailwind-variants";
 
 /** Exported so links can look like buttons (`buttonVariants({ variant: "outline" })`). */
 export const buttonVariants = tv({

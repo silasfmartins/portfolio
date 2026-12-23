@@ -9,7 +9,8 @@ import { techBadgeAnimation } from "@/lib/animations";
 import { CONTACT_EMAIL, getSocialLabel } from "@/lib/social";
 import type { HomePageInfo } from "@/types/page-info";
 import { CMSIcon } from "../CMSIcon";
-import { ResumeDownloads, type ResumeDownloadsProps } from "../ResumeDownloads";
+import type { ResumeDownloadsProps } from "../ResumeDownloads";
+import { ResumeDownloads } from "../ResumeDownloads";
 import { RichText } from "../RichText";
 import { TechBadge } from "../TechBadge";
 

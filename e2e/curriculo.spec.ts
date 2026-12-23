@@ -1,4 +1,5 @@
-import { expect, type Locator, type Page, test } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const PDF_SIGNATURE = "%PDF-";
 const RESUME_URL = /\/pt-BR\/resume$/u;

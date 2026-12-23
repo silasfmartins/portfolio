@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui";
 
-export function BackToTop() {
+export function BackToTop({ label }: { label: string }) {
   const [show, setShow] = useState(false);
 
   const handleScroll = useCallback(() => {
@@ -14,12 +14,21 @@ export function BackToTop() {
   }, []);
 
   useEffect(() => {
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
   function scrollToTop() {
-    window.scrollTo({ behavior: "smooth", top: 0 });
+    document
+      .querySelector<HTMLElement>("#main")
+      ?.focus({ preventScroll: true });
+    window.scrollTo({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+      top: 0,
+    });
   }
 
   return (
@@ -32,7 +41,7 @@ export function BackToTop() {
           initial={{ opacity: 0, y: 12 }}
         >
           <Button
-            aria-label="Back to top"
+            aria-label={label}
             className="shadow-glow rounded-full"
             onClick={scrollToTop}
             size="icon"

@@ -1,4 +1,5 @@
-import { expect, type Page, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const SEARCH_LABEL = "Buscar projetos";
 const TECHNOLOGY_LABEL = "Filtrar por tecnologia";

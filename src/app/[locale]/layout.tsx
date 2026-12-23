@@ -9,7 +9,8 @@ import {
   getTranslations,
   setRequestLocale,
 } from "next-intl/server";
-import { cache, type ReactNode, Suspense, use } from "react";
+import type { ReactNode } from "react";
+import { cache, Suspense, use } from "react";
 import {
   ContactFormFields,
   ContactFormForm,
@@ -189,7 +190,7 @@ function LocaleProviders({ children, locale }: LocaleProvidersProps) {
 
   return (
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <Providers>
+      <Providers backToTop={tHeader("backToTop")}>
         <a
           className="bg-primary text-primary-foreground sr-only z-50 rounded-lg px-4 py-2 focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
           href="#main"
@@ -205,7 +206,7 @@ function LocaleProviders({ children, locale }: LocaleProvidersProps) {
           ]}
           searchItems={searchItems}
         />
-        <main className="relative" id="main">
+        <main className="relative" id="main" tabIndex={-1}>
           {children}
         </main>
         <ContactFormRoot

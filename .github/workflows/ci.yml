@@ -6,12 +6,16 @@ on:
     branches: [ main ]
   pull_request:
 
+permissions:
+  contents: read
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   web:
+    timeout-minutes: 15
     # Pinned: `ubuntu-latest` is moving to Ubuntu 26, where `playwright install --with-deps`
     # failed on November 11, 2026 (commit 302cf69). Check it again before turning e2e back on.
     runs-on: ubuntu-24.04
