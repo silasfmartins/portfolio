@@ -19,8 +19,11 @@ jobs:
     # Pinned: `ubuntu-latest` is moving to Ubuntu 26, where `playwright install --with-deps`
     # failed on November 11, 2026 (commit 302cf69). Check it again before turning e2e back on.
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - name: No env files in git
         run: "! git ls-files | grep -E '(^|/)\\.env' | grep -v '\\.env\\.example$'"
       - uses: pnpm/action-setup@v6
